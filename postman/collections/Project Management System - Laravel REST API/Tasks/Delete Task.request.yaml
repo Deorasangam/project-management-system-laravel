@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete Task
+method: DELETE
+url: "{{base_url}}/api/tasks/5"
+order: 6000
+headers:
+  - key: Accept
+    value: application/json

@@ -1,0 +1,24 @@
+$kind: http-request
+name: List, Search, Filter & Paginate Tasks
+method: GET
+url: "{{base_url}}/api/tasks?status=in_progress&priority=high&page=1"
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  - key: search
+    value: Catalog
+    disabled: true
+  - key: project_id
+    value: "{{project_id}}"
+    disabled: true
+  - key: assigned_to
+    value: "{{developer_id}}"
+    disabled: true
+  - key: status
+    value: in_progress
+  - key: priority
+    value: high
+  - key: page
+    value: "1"

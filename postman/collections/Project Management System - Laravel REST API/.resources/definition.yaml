@@ -1,0 +1,14 @@
+$kind: collection
+name: Project Management System - Laravel REST API
+description: Complete REST API collection for the Laravel 13 + MySQL + Sanctum Project Management System.
+auth:
+  - id: 7b4e1a90-2d31-4a5b-9c8e-0123456789ab
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{token}}"
+variables:
+  - key: base_url
+    value: http://127.0.0.1:8000
+  - key: token
+    value: ""

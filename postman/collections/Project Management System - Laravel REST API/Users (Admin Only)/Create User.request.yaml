@@ -1,0 +1,19 @@
+$kind: http-request
+name: Create User
+method: POST
+url: "{{base_url}}/api/users"
+order: 3000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Jordan Taylor",
+      "email": "dev4@example.com",
+      "password": "password123",
+      "role": "developer"
+    }

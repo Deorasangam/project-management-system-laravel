@@ -1,0 +1,11 @@
+$kind: http-request
+name: List Projects
+method: GET
+url: "{{base_url}}/api/projects?page=1"
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  - key: page
+    value: "1"

@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Authenticated User
+method: GET
+url: "{{base_url}}/api/me"
+order: 2000
+headers:
+  - key: Accept
+    value: application/json

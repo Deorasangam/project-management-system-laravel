@@ -1,0 +1,251 @@
+openapi: 3.0.3
+info:
+  title: Project Management System REST API
+  version: 1.0.0
+  description: Laravel 13 + MySQL + Laravel Sanctum REST API for managing projects, developer assignments, tasks, comments, and dashboard statistics.
+servers:
+  - url: http://127.0.0.1:8000
+    description: Local Development Server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+security:
+  - bearerAuth: []
+paths:
+  /api/login:
+    post:
+      summary: Authenticate user and issue Sanctum token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Login successful
+        "401":
+          description: Invalid credentials
+        "422":
+          description: Validation error
+  /api/logout:
+    post:
+      summary: Revoke authenticated user's current Sanctum token
+      responses:
+        "200":
+          description: Logged out successfully
+        "401":
+          description: Unauthenticated
+  /api/me:
+    get:
+      summary: Get authenticated user profile
+      responses:
+        "200":
+          description: User profile retrieved
+  /api/dashboard:
+    get:
+      summary: Role-scoped dashboard statistics and project completion percentages
+      responses:
+        "200":
+          description: Dashboard metrics retrieved
+  /api/projects:
+    get:
+      summary: List role-scoped projects
+      responses:
+        "200":
+          description: Paginated projects list
+    post:
+      summary: Create a project (Admin or Project Manager)
+      responses:
+        "201":
+          description: Project created
+        "403":
+          description: Forbidden
+        "422":
+          description: Validation error
+  /api/projects/{id}:
+    get:
+      summary: View project details and authorized tasks
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project details
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+    put:
+      summary: Update project (Admin or owning Project Manager)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project updated
+    delete:
+      summary: Delete project (Admin or owning Project Manager)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project deleted
+  /api/projects/{id}/members:
+    post:
+      summary: Assign developer(s) to a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Developers assigned
+        "422":
+          description: Invalid role or duplicate membership
+  /api/tasks:
+    get:
+      summary: List, search, filter, and paginate tasks
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: project_id
+          in: query
+          schema:
+            type: integer
+        - name: assigned_to
+          in: query
+          schema:
+            type: integer
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [todo, in_progress, completed]
+        - name: priority
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high]
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Paginated tasks list
+    post:
+      summary: Create a task (Admin or owning Project Manager)
+      responses:
+        "201":
+          description: Task created
+        "422":
+          description: Validation or business rule failure
+  /api/tasks/{id}:
+    get:
+      summary: Get single task with comments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Task details
+    put:
+      summary: Update a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Task updated
+    delete:
+      summary: Delete a task (Admin or owning Project Manager)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Task deleted
+        "403":
+          description: Developers cannot delete tasks
+  /api/tasks/{id}/status:
+    patch:
+      summary: Update task status enforcing transition and reopen rules
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Task status updated
+        "403":
+          description: Developers cannot reopen completed tasks
+        "422":
+          description: Invalid developer transition (todo -> completed)
+  /api/tasks/{id}/comments:
+    post:
+      summary: Add a comment to an accessible task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "201":
+          description: Comment created
+        "403":
+          description: Unauthorized
+  /api/users:
+    get:
+      summary: List users (Admin only)
+      responses:
+        "200":
+          description: Users retrieved
+    post:
+      summary: Create user (Admin only)
+      responses:
+        "201":
+          description: User created
+  /api/developers:
+    get:
+      summary: List developers for assignment dropdowns (Admin or PM)
+      responses:
+        "200":
+          description: Developers retrieved

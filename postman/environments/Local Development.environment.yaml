@@ -1,0 +1,29 @@
+name: Local Development
+values:
+  - key: base_url
+    value: http://127.0.0.1:8000
+    enabled: true
+  - key: token
+    value: ""
+    enabled: true
+  - key: admin_email
+    value: admin@example.com
+    enabled: true
+  - key: manager_email
+    value: manager@example.com
+    enabled: true
+  - key: developer_email
+    value: dev1@example.com
+    enabled: true
+  - key: password
+    value: password123
+    enabled: true
+  - key: project_id
+    value: "1"
+    enabled: true
+  - key: task_id
+    value: "2"
+    enabled: true
+  - key: developer_id
+    value: "3"
+    enabled: true

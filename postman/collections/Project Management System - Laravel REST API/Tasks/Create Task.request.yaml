@@ -1,0 +1,22 @@
+$kind: http-request
+name: Create Task
+method: POST
+url: "{{base_url}}/api/tasks"
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Add Webhook Signature Verification",
+      "description": "Verify HMAC SHA-256 signatures on incoming payment webhooks.",
+      "project_id": 1,
+      "assigned_to": 3,
+      "priority": "high",
+      "status": "todo",
+      "due_date": "2026-12-20"
+    }

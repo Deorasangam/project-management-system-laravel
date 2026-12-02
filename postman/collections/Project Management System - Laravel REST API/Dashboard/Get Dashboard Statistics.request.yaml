@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Dashboard Statistics
+method: GET
+url: "{{base_url}}/api/dashboard"
+order: 1000
+headers:
+  - key: Accept
+    value: application/json

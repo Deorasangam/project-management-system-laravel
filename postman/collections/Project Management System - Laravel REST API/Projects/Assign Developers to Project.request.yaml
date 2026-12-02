@@ -1,0 +1,16 @@
+$kind: http-request
+name: Assign Developers to Project
+method: POST
+url: "{{base_url}}/api/projects/{{project_id}}/members"
+order: 6000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "user_ids": [5]
+    }

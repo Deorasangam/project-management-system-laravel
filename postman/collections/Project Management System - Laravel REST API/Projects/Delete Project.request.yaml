@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete Project
+method: DELETE
+url: "{{base_url}}/api/projects/4"
+order: 5000
+headers:
+  - key: Accept
+    value: application/json

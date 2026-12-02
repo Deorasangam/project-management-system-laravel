@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete User
+method: DELETE
+url: "{{base_url}}/api/users/6"
+order: 5000
+headers:
+  - key: Accept
+    value: application/json

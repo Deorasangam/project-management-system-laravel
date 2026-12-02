@@ -1,0 +1,78 @@
+{
+  "id": "a4f8d210-6c19-4e82-9a11-2b4c6d8e0f12",
+  "name": "PMS End-to-End API Flow",
+  "description": "Demonstrates authenticating via POST /api/login, fetching role-scoped Dashboard stats, listing Projects, and filtering Tasks.",
+  "nodes": [
+    {
+      "id": "node_start",
+      "type": "start",
+      "position": { "x": 80, "y": 180 }
+    },
+    {
+      "id": "node_login",
+      "type": "http_request",
+      "data": {
+        "name": "Login (POST /api/login)",
+        "method": "POST",
+        "url": "{{base_url}}/api/login",
+        "body": {
+          "email": "{{manager_email}}",
+          "password": "{{password}}"
+        }
+      },
+      "position": { "x": 300, "y": 180 }
+    },
+    {
+      "id": "node_dashboard",
+      "type": "http_request",
+      "data": {
+        "name": "Fetch Dashboard (GET /api/dashboard)",
+        "method": "GET",
+        "url": "{{base_url}}/api/dashboard"
+      },
+      "position": { "x": 600, "y": 100 }
+    },
+    {
+      "id": "node_tasks",
+      "type": "http_request",
+      "data": {
+        "name": "Filter Tasks (GET /api/tasks)",
+        "method": "GET",
+        "url": "{{base_url}}/api/tasks?status=in_progress&priority=high&page=1"
+      },
+      "position": { "x": 600, "y": 280 }
+    },
+    {
+      "id": "node_display",
+      "type": "display",
+      "position": { "x": 900, "y": 180 }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_start_login",
+      "source": { "nodeId": "node_start", "port": "output" },
+      "target": { "nodeId": "node_login", "port": "input" }
+    },
+    {
+      "id": "conn_login_dashboard",
+      "source": { "nodeId": "node_login", "port": "output" },
+      "target": { "nodeId": "node_dashboard", "port": "input" }
+    },
+    {
+      "id": "conn_login_tasks",
+      "source": { "nodeId": "node_login", "port": "output" },
+      "target": { "nodeId": "node_tasks", "port": "input" }
+    },
+    {
+      "id": "conn_dashboard_display",
+      "source": { "nodeId": "node_dashboard", "port": "output" },
+      "target": { "nodeId": "node_display", "port": "input" }
+    },
+    {
+      "id": "conn_tasks_display",
+      "source": { "nodeId": "node_tasks", "port": "output" },
+      "target": { "nodeId": "node_display", "port": "input" }
+    }
+  ]
+}

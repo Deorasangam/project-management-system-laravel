@@ -1,0 +1,8 @@
+$kind: http-request
+name: List Developers
+method: GET
+url: "{{base_url}}/api/developers"
+order: 2000
+headers:
+  - key: Accept
+    value: application/json

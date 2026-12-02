@@ -1,0 +1,19 @@
+$kind: http-request
+name: Create Project
+method: POST
+url: "{{base_url}}/api/projects"
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Customer Support Portal",
+      "description": "Ticket routing and SLA tracking backend",
+      "start_date": "2026-12-01",
+      "end_date": "2027-01-31"
+    }
